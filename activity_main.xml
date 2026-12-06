@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📱 BT Keyboard"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:paddingBottom="4dp"/>
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Starting..."
+            android:textSize="14sp"
+            android:textColor="@color/orange"
+            android:gravity="center"
+            android:paddingBottom="4dp"/>
+
+        <!-- Connected device -->
+        <TextView
+            android:id="@+id/tvDevice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="13sp"
+            android:textColor="@color/green"
+            android:gravity="center"
+            android:visibility="gone"
+            android:paddingBottom="8dp"/>
+
+        <!-- Connect button -->
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Open Bluetooth Settings to Pair Laptop"
+            android:textSize="13sp"
+            android:backgroundTint="@color/accent"
+            android:textColor="@color/white"
+            android:enabled="false"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Keyboard panel (shown only when connected) -->
+        <LinearLayout
+            android:id="@+id/keyboardPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Text input + send -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <EditText
+                    android:id="@+id/etInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Type to send to laptop..."
+                    android:imeOptions="actionSend"
+                    android:inputType="text"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/hint"
+                    android:backgroundTint="@color/accent"
+                    android:padding="10dp"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/btnSend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Send"
+                    android:backgroundTint="@color/green"
+                    android:textColor="@color/white"/>
+            </LinearLayout>
+
+            <!-- Special keys label -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Special Keys"
+                android:textColor="@color/hint"
+                android:textSize="11sp"
+                android:layout_marginBottom="6dp"/>
+
+            <!-- Row 1: Esc, Tab, Backspace, Delete -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <Button android:id="@+id/btnEsc"       style="@style/KeyBtn" android:text="Esc"/>
+                <Button android:id="@+id/btnTab"       style="@style/KeyBtn" android:text="Tab"/>
+                <Button android:id="@+id/btnBackspace" style="@style/KeyBtn" android:text="⌫"/>
+                <Button android:id="@+id/btnDelete"    style="@style/KeyBtn" android:text="Del"/>
+            </LinearLayout>
+
+            <!-- Row 2: Arrow keys -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp"
+                android:gravity="center">
+                <Button android:id="@+id/btnLeft"  style="@style/KeyBtn" android:text="◀"/>
+                <Button android:id="@+id/btnUp"    style="@style/KeyBtn" android:text="▲"/>
+                <Button android:id="@+id/btnDown"  style="@style/KeyBtn" android:text="▼"/>
+                <Button android:id="@+id/btnRight" style="@style/KeyBtn" android:text="▶"/>
+                <Button android:id="@+id/btnEnter" style="@style/KeyBtn" android:text="↵ Enter"
+                    android:backgroundTint="@color/green"/>
+            </LinearLayout>
+
+            <!-- Row 3: Ctrl shortcuts -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <Button android:id="@+id/btnCtrlA" style="@style/KeyBtn" android:text="Ctrl+A"/>
+                <Button android:id="@+id/btnCtrlC" style="@style/KeyBtn" android:text="Ctrl+C"/>
+                <Button android:id="@+id/btnCtrlV" style="@style/KeyBtn" android:text="Ctrl+V"/>
+                <Button android:id="@+id/btnCtrlZ" style="@style/KeyBtn" android:text="Ctrl+Z"/>
+            </LinearLayout>
+
+            <!-- Row 4-5: F1-F12 -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="4dp">
+                <Button android:id="@+id/btnF1"  style="@style/FKeyBtn" android:text="F1"/>
+                <Button android:id="@+id/btnF2"  style="@style/FKeyBtn" android:text="F2"/>
+                <Button android:id="@+id/btnF3"  style="@style/FKeyBtn" android:text="F3"/>
+                <Button android:id="@+id/btnF4"  style="@style/FKeyBtn" android:text="F4"/>
+                <Button android:id="@+id/btnF5"  style="@style/FKeyBtn" android:text="F5"/>
+                <Button android:id="@+id/btnF6"  style="@style/FKeyBtn" android:text="F6"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <Button android:id="@+id/btnF7"  style="@style/FKeyBtn" android:text="F7"/>
+                <Button android:id="@+id/btnF8"  style="@style/FKeyBtn" android:text="F8"/>
+                <Button android:id="@+id/btnF9"  style="@style/FKeyBtn" android:text="F9"/>
+                <Button android:id="@+id/btnF10" style="@style/FKeyBtn" android:text="F10"/>
+                <Button android:id="@+id/btnF11" style="@style/FKeyBtn" android:text="F11"/>
+                <Button android:id="@+id/btnF12" style="@style/FKeyBtn" android:text="F12"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Log area -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Log"
+            android:textColor="@color/hint"
+            android:textSize="11sp"
+            android:layout_marginBottom="4dp"/>
+
+        <ScrollView
+            android:id="@+id/logScroll"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="@color/logbg"
+            android:padding="8dp">
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:textColor="@color/hint"
+                android:fontFamily="monospace"/>
+        </ScrollView>
+
+    </LinearLayout>
+</ScrollView>

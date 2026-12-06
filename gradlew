@@ -6,14 +6,19 @@
 APP_NAME="Gradle"
 APP_BASE_NAME=`basename "$0"`
 
-# Default JVM options
-DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+# Default JVM options - no quotes around values
+DEFAULT_JVM_OPTS="-Xmx1024m -Xms512m"
 
 # Determine the Java command to use
 if [ -n "$JAVA_HOME" ] ; then
     JAVACMD="$JAVA_HOME/bin/java"
 else
     JAVACMD="java"
+fi
+
+if ! command -v "$JAVACMD" >/dev/null 2>&1; then
+    echo "ERROR: JAVA_HOME is not set and no 'java' command could be found." >&2
+    exit 1
 fi
 
 # Get directory of this script
